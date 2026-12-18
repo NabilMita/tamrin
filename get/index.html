@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- "Get Tamrin" (2.0.2): the page the app's "Share Tamrin" QR code opens (components/AppShare.jsx). The person chooses: the
+     APK named in ../android/latest.json (written by scripts/publish-web.sh) or the web app; Android shows the APK first,
+     other phones the web app. Nothing downloads by itself. No cookies, no trackers, nothing sent anywhere. Not kept for
+     offline use (vite.config.js); sw.js always asks the site for it, so it shows even after the web app was opened. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0f12" />
+<title>Tamrin</title>
+<link rel="icon" href="../icon-192.png" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0d0f12; color: #f3f5f8; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
+  body { min-height: 100vh; background: linear-gradient(180deg, #1d2410 0%, #0d0f12 45%); }
+  main { max-width: 440px; margin: 0 auto; padding: 48px 22px 32px; text-align: center; }
+  .icon { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 10px 30px rgba(200, 240, 60, 0.18); }
+  h1 { font-size: 34px; margin: 18px 0 4px; letter-spacing: 0.2px; }
+  .tag { color: #a8b0bc; margin: 0 0 28px; }
+  .btn { display: block; width: 100%; padding: 16px 18px; border-radius: 16px; font-weight: 800; font-size: 18px; text-decoration: none; border: 0; }
+  .primary { background: #c8f03c; color: #0d0f12; }
+  .ghost { background: #1a1e24; color: #f3f5f8; margin-top: 10px; font-size: 16px; font-weight: 700; }
+  .meta { display: block; font-weight: 600; font-size: 13px; opacity: 0.75; margin-top: 2px; }
+  .card { background: #15181d; border: 1px solid #242a32; border-radius: 16px; padding: 14px 16px; margin-top: 22px; text-align: start; }
+  .card h2 { font-size: 15px; margin: 0 0 8px; color: #c8f03c; }
+  ol { margin: 0; padding-inline-start: 20px; color: #cfd5dd; }
+  li { margin: 4px 0; }
+  .note { color: #a8b0bc; font-size: 14px; margin: 12px 0 0; }
+  footer { color: #6c7580; font-size: 12px; margin-top: 30px; }
+  footer a { color: #a8b0bc; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../icon-192.png" alt="" width="96" height="96" />
+  <h1 data-t="name">Tamrin</h1>
+  <p class="tag" data-t="tag">Your gym coach. Works offline; your data stays on your phone.</p>
+
+  <section id="android" hidden>
+    <a class="btn primary" id="apk" href="../android/" data-testid="get-apk"><span data-t="download"></span><span class="meta" id="apkMeta" dir="ltr"></span></a>
+    <div class="card">
+      <h2 data-t="howTitle"></h2>
+      <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+    </div>
+    <a class="btn ghost" href="../" data-t="orWeb" data-testid="get-web-alt"></a>
+  </section>
+
+  <section id="other" hidden>
+    <a class="btn primary" href="../" data-t="open" data-testid="get-web"></a>
+    <p class="note" data-t="install"></p>
+    <a class="btn ghost" id="apk2" href="../android/" data-t="orApk" data-testid="get-apk-alt" hidden></a>
+  </section>
+
+  <footer dir="ltr">© 2026 Nabil MITA. All rights reserved. · <a id="privacy" href="../privacy/" data-t="privacy" data-testid="get-privacy">Privacy policy</a></footer>
+</main>
+<script src="../count.js"></script>
+<script>
+  (function () {
+    var T = {
+      en: { tag: 'Your gym coach. Works offline; your data stays on your phone.', download: 'Download for Android', howTitle: 'Install in 3 steps', step1: 'Open the downloaded file (Tamrin…apk).', step2: 'If the phone asks, allow installing apps from this source.', step3: 'Tap Install, then Open.', orWeb: 'Or use it in the browser', open: 'Open Tamrin', install: 'Add it to your home screen from the browser menu (iPhone: Share, then Add to Home Screen).', orApk: 'Android app (APK)', mb: 'MB', privacy: 'Privacy policy' },
+      fr: { tag: 'Votre coach de salle. Fonctionne hors ligne ; vos données restent sur votre téléphone.', download: 'Télécharger pour Android', howTitle: 'Installer en 3 étapes', step1: 'Ouvrez le fichier téléchargé (Tamrin…apk).', step2: 'Si le téléphone le demande, autorisez l’installation depuis cette source.', step3: 'Touchez Installer, puis Ouvrir.', orWeb: 'Ou l’utiliser dans le navigateur', open: 'Ouvrir Tamrin', install: 'Ajoutez-le à l’écran d’accueil depuis le menu du navigateur (iPhone : Partager, puis Sur l’écran d’accueil).', orApk: 'Application Android (APK)', mb: 'Mo', privacy: 'Règles de confidentialité' },
+      ar: { name: 'تمرين', tag: 'مدربك في الصالة. يعمل دون إنترنت، وبياناتك تبقى على هاتفك.', download: 'تنزيل لأندرويد', howTitle: 'التثبيت في 3 خطوات', step1: 'افتح الملف الذي تم تنزيله (\u2066Tamrin…apk\u2069).', step2: 'إذا طلب الهاتف، اسمح بتثبيت التطبيقات من هذا المصدر.', step3: 'اضغط تثبيت، ثم فتح.', orWeb: 'أو استخدمه في المتصفح', open: 'افتح تمرين', install: 'أضفه إلى الشاشة الرئيسية من قائمة المتصفح (آيفون: مشاركة، ثم إضافة إلى الشاشة الرئيسية).', orApk: 'تطبيق أندرويد (APK)', mb: 'MB', privacy: 'سياسة الخصوصية' },
+    };
+    var q = new URLSearchParams(location.search).get('lang');
+    var langs = (q ? [q] : []).concat(navigator.languages || [navigator.language || 'en']);
+    var lang = 'en';
+    for (var i = 0; i < langs.length; i++) {
+      var l = String(langs[i] || '').slice(0, 2).toLowerCase();
+      if (T[l]) { lang = l; break; }
+    }
+    var S = T[lang];
+    document.getElementById('privacy').href = '../privacy/?lang=' + lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (S.name) document.title = S.name;
+    document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (S[k]) el.textContent = S[k]; });
+
+    var android = /Android/i.test(navigator.userAgent);
+    document.getElementById(android ? 'android' : 'other').hidden = false;
+    fetch('../android/latest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !/^Tamrin-[\w.-]+\.apk$/.test(j.apk || '')) return;
+        var href = '../android/' + j.apk;
+        document.getElementById('apk').href = href;
+        var b = document.getElementById('apk2');
+        b.href = href;
+        b.hidden = false;
+        var mb = j.size > 0 ? ' · ' + Math.round(j.size / 1048576) + ' ' + S.mb : '';
+        document.getElementById('apkMeta').textContent = 'Tamrin ' + (j.versionName || '') + mb;
+      })
+      .catch(function () {});
+
+    // anonymous counts (public/count.js): this page, every APK download, and the first one from this browser
+    var C = window.tamrinCount;
+    if (C) {
+      C.page('/get');
+      ['apk', 'apk2'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () {
+          if (!/\.apk$/.test(this.getAttribute('href') || '')) return; // latest.json not read yet: only the /android/ page
+          C.event('apk-download');
+          C.once('apk-download-unique', 'tamrin.count.apk');
+        });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
