@@ -1,15 +1,37 @@
 <!doctype html>
-<!-- "Get Tamrin" (2.0.2): the page the app's "Share Tamrin" QR code opens (components/AppShare.jsx). The person chooses: the
-     APK named in ../android/latest.json (written by scripts/publish-web.sh) or the web app; Android shows the APK first,
-     other phones the web app. Nothing downloads by itself. No cookies, no trackers, nothing sent anywhere. Not kept for
-     offline use (vite.config.js); sw.js always asks the site for it, so it shows even after the web app was opened. -->
+<!-- "Get Tamrin" (2.0.2): the page the app's "Share Tamrin" QR code opens (components/AppShare.jsx), and the page Google
+     should show for "Tamrin Gym" (real text in the page, title and description per language, ../sitemap.xml).
+     Since 30 Dec 2026 the first choice on Android is Google Play; the APK named in ../android/latest.json (written by
+     scripts/publish-web.sh) stays under a toggle for phones without Google Play. Other phones: the web app first.
+     Nothing downloads by itself. No cookies, no trackers. Not kept for offline use (vite.config.js); sw.js always asks the
+     site for it, so it shows even after the web app was opened. Published alone with scripts/publish-pages.sh.
+     google-play-en.png / -fr.png: Google's own badges (play.google.com/intl/en_us/badges, 30 Dec 2026), only the empty
+     margin was cut. Google's rules: never change the picture, 28 px high or more, free space around it = a quarter of its
+     height. The Arabic file there still has the old logo (not allowed), so Arabic shows the English one. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0d0f12" />
-<title>Tamrin</title>
+<title>Tamrin Gym: gym workouts, running and food app</title>
+<meta name="description" content="Gym and running coach in one free app: 145 exercises with short clips, 33 programs, GPS runs and a food diary. Works offline. No account, no ads." />
+<link rel="alternate" hreflang="en" href="https://nabilmita.github.io/tamrin/get/" />
+<link rel="alternate" hreflang="fr" href="https://nabilmita.github.io/tamrin/get/?lang=fr" />
+<link rel="alternate" hreflang="ar" href="https://nabilmita.github.io/tamrin/get/?lang=ar" />
+<link rel="alternate" hreflang="x-default" href="https://nabilmita.github.io/tamrin/get/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Tamrin Gym" />
+<meta property="og:title" content="Tamrin Gym: your gym and running coach" />
+<meta property="og:description" content="Workouts, runs and food in one free app. Works offline. No account, no ads." />
+<meta property="og:url" content="https://nabilmita.github.io/tamrin/get/" />
+<meta property="og:image" content="https://nabilmita.github.io/tamrin/get/tamrin-gym-cover.jpg" />
+<meta property="og:image:width" content="1024" />
+<meta property="og:image:height" content="500" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="../icon-192.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Tamrin Gym","alternateName":["Tamrin","تمرين"],"description":"Gym and running coach: exercises with clips, programs, GPS runs and a food diary. Works offline.","operatingSystem":"ANDROID","applicationCategory":"HealthApplication","url":"https://nabilmita.github.io/tamrin/get/","installUrl":"https://play.google.com/store/apps/details?id=app.tamrin.gym","sameAs":"https://play.google.com/store/apps/details?id=app.tamrin.gym","image":"https://nabilmita.github.io/tamrin/icon-512.png","inLanguage":["en","fr","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Nabil MITA"}}
+</script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #0d0f12; color: #f3f5f8; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; }
@@ -17,52 +39,127 @@
   main { max-width: 440px; margin: 0 auto; padding: 48px 22px 32px; text-align: center; }
   .icon { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 10px 30px rgba(200, 240, 60, 0.18); }
   h1 { font-size: 34px; margin: 18px 0 4px; letter-spacing: 0.2px; }
-  .tag { color: #a8b0bc; margin: 0 0 28px; }
+  .tag { color: #a8b0bc; margin: 0 0 20px; }
+  .play { display: inline-block; padding: 16px; border-radius: 20px; }
+  .play img { display: block; height: 64px; width: auto; }
   .btn { display: block; width: 100%; padding: 16px 18px; border-radius: 16px; font-weight: 800; font-size: 18px; text-decoration: none; border: 0; }
   .primary { background: #c8f03c; color: #0d0f12; }
-  .ghost { background: #1a1e24; color: #f3f5f8; margin-top: 10px; font-size: 16px; font-weight: 700; }
+  .ghost { background: #1a1e24; color: #f3f5f8; font-size: 16px; font-weight: 700; }
   .meta { display: block; font-weight: 600; font-size: 13px; opacity: 0.75; margin-top: 2px; }
   .card { background: #15181d; border: 1px solid #242a32; border-radius: 16px; padding: 14px 16px; margin-top: 22px; text-align: start; }
   .card h2 { font-size: 15px; margin: 0 0 8px; color: #c8f03c; }
-  ol { margin: 0; padding-inline-start: 20px; color: #cfd5dd; }
+  .card + .card { margin-top: 10px; }
+  ul, ol { margin: 0; padding-inline-start: 20px; color: #cfd5dd; }
   li { margin: 4px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  details[open] summary { margin-bottom: 12px; }
+  details .btn { margin-bottom: 12px; text-align: center; }
+  details p { margin: 0; color: #cfd5dd; font-size: 15px; }
   .note { color: #a8b0bc; font-size: 14px; margin: 12px 0 0; }
-  footer { color: #6c7580; font-size: 12px; margin-top: 30px; }
+  footer { color: #8a929d; font-size: 12px; margin-top: 30px; }
+  footer p { margin: 0 0 8px; }
   footer a { color: #a8b0bc; }
+  .langs a { display: inline-block; padding: 6px 8px; font-size: 14px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #c8f03c; outline-offset: 3px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
   <img class="icon" src="../icon-192.png" alt="" width="96" height="96" />
-  <h1 data-t="name">Tamrin</h1>
+  <h1 dir="ltr">Tamrin Gym</h1>
   <p class="tag" data-t="tag">Your gym coach. Works offline; your data stays on your phone.</p>
 
-  <section id="android" hidden>
-    <a class="btn primary" id="apk" href="../android/" data-testid="get-apk"><span data-t="download"></span><span class="meta" id="apkMeta" dir="ltr"></span></a>
-    <div class="card">
-      <h2 data-t="howTitle"></h2>
-      <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
-    </div>
-    <a class="btn ghost" href="../" data-t="orWeb" data-testid="get-web-alt"></a>
+  <!-- as written: computers and iPhone (web app first); on Android the script puts Google Play first -->
+  <div id="choices">
+    <a class="btn primary" id="web" href="../" data-t="open" data-testid="get-web">Open Tamrin</a>
+    <p class="note" id="install" data-t="install">Add it to your home screen from the browser menu (iPhone: Share, then Add to Home Screen).</p>
+    <p class="note" id="onAndroid" data-t="onAndroid">On an Android phone:</p>
+    <a class="play" id="play" href="https://play.google.com/store/apps/details?id=app.tamrin.gym" data-testid="get-play"><img id="badge" src="google-play-en.png" width="215" height="64" alt="Get it on Google Play" /></a>
+  </div>
+
+  <section class="card">
+    <h2 data-t="whatTitle">What it does</h2>
+    <ul>
+      <li data-t="what1">145 exercises, each with a short clip and simple steps</li>
+      <li data-t="what2">33 programs, or build your own</li>
+      <li data-t="what3">A rest timer that starts by itself</li>
+      <li data-t="what4">Runs, walks and hikes with GPS</li>
+      <li data-t="what5">Food diary, meal plans and progress charts</li>
+    </ul>
   </section>
 
-  <section id="other" hidden>
-    <a class="btn primary" href="../" data-t="open" data-testid="get-web"></a>
-    <p class="note" data-t="install"></p>
-    <a class="btn ghost" id="apk2" href="../android/" data-t="orApk" data-testid="get-apk-alt" hidden></a>
-  </section>
+  <div id="apkBox">
+    <details class="card" data-testid="get-noplay">
+      <summary data-t="noPlay">No Google Play on your phone?</summary>
+      <a class="btn ghost" id="apk" href="../android/" data-testid="get-apk"><span data-t="download">Download the app file (APK)</span><span class="meta" id="apkMeta" dir="ltr"></span></a>
+      <ol><li data-t="step1">Open the downloaded file.</li><li data-t="step2">If the phone asks, allow installing apps from this source.</li><li data-t="step3">Tap Install, then Open.</li></ol>
+    </details>
+    <details class="card" data-testid="get-have">
+      <summary data-t="haveTitle">Already have the app from this website?</summary>
+      <p data-t="have">Keep it: it still gets its updates from here. To move to the Google Play version, save a full backup first, because uninstalling deletes your data: More → Settings → Your data → Full backup. Then uninstall Tamrin, install it from Google Play and import the backup.</p>
+    </details>
+  </div>
 
-  <footer dir="ltr">© 2026 Nabil MITA. All rights reserved. · <a id="privacy" href="../privacy/" data-t="privacy" data-testid="get-privacy">Privacy policy</a></footer>
+  <footer>
+    <p class="langs"><a href="?lang=en" lang="en" data-testid="get-lang-en">English</a> <a href="?lang=fr" lang="fr" data-testid="get-lang-fr">Français</a> <a href="?lang=ar" lang="ar" data-testid="get-lang-ar">العربية</a></p>
+    <p dir="ltr">© 2026 Nabil MITA. All rights reserved. · <a id="privacy" href="../privacy/" data-t="privacy" data-testid="get-privacy">Privacy policy</a></p>
+    <p data-t="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </footer>
 </main>
 <script src="../count.js"></script>
 <script>
   (function () {
+    // The English texts are also written in the page itself (search engines, no script): keep both the same (tests/getpage.test.js)
     var T = {
-      en: { tag: 'Your gym coach. Works offline; your data stays on your phone.', download: 'Download for Android', howTitle: 'Install in 3 steps', step1: 'Open the downloaded file (Tamrin…apk).', step2: 'If the phone asks, allow installing apps from this source.', step3: 'Tap Install, then Open.', orWeb: 'Or use it in the browser', open: 'Open Tamrin', install: 'Add it to your home screen from the browser menu (iPhone: Share, then Add to Home Screen).', orApk: 'Android app (APK)', mb: 'MB', privacy: 'Privacy policy' },
-      fr: { tag: 'Votre coach de salle. Fonctionne hors ligne ; vos données restent sur votre téléphone.', download: 'Télécharger pour Android', howTitle: 'Installer en 3 étapes', step1: 'Ouvrez le fichier téléchargé (Tamrin…apk).', step2: 'Si le téléphone le demande, autorisez l’installation depuis cette source.', step3: 'Touchez Installer, puis Ouvrir.', orWeb: 'Ou l’utiliser dans le navigateur', open: 'Ouvrir Tamrin', install: 'Ajoutez-le à l’écran d’accueil depuis le menu du navigateur (iPhone : Partager, puis Sur l’écran d’accueil).', orApk: 'Application Android (APK)', mb: 'Mo', privacy: 'Règles de confidentialité' },
-      ar: { name: 'تمرين', tag: 'مدربك في الصالة. يعمل دون إنترنت، وبياناتك تبقى على هاتفك.', download: 'تنزيل لأندرويد', howTitle: 'التثبيت في 3 خطوات', step1: 'افتح الملف الذي تم تنزيله (\u2066Tamrin…apk\u2069).', step2: 'إذا طلب الهاتف، اسمح بتثبيت التطبيقات من هذا المصدر.', step3: 'اضغط تثبيت، ثم فتح.', orWeb: 'أو استخدمه في المتصفح', open: 'افتح تمرين', install: 'أضفه إلى الشاشة الرئيسية من قائمة المتصفح (آيفون: مشاركة، ثم إضافة إلى الشاشة الرئيسية).', orApk: 'تطبيق أندرويد (APK)', mb: 'MB', privacy: 'سياسة الخصوصية' },
+      en: {
+        title: 'Tamrin Gym: gym workouts, running and food app',
+        desc: 'Gym and running coach in one free app: 145 exercises with short clips, 33 programs, GPS runs and a food diary. Works offline. No account, no ads.',
+        tag: 'Your gym coach. Works offline; your data stays on your phone.',
+        badge: 'Get it on Google Play', open: 'Open Tamrin', orWeb: 'Or use it in the browser',
+        install: 'Add it to your home screen from the browser menu (iPhone: Share, then Add to Home Screen).',
+        onAndroid: 'On an Android phone:', whatTitle: 'What it does',
+        what1: '145 exercises, each with a short clip and simple steps', what2: '33 programs, or build your own', what3: 'A rest timer that starts by itself',
+        what4: 'Runs, walks and hikes with GPS', what5: 'Food diary, meal plans and progress charts',
+        noPlay: 'No Google Play on your phone?', download: 'Download the app file (APK)',
+        step1: 'Open the downloaded file.', step2: 'If the phone asks, allow installing apps from this source.', step3: 'Tap Install, then Open.',
+        haveTitle: 'Already have the app from this website?',
+        have: 'Keep it: it still gets its updates from here. To move to the Google Play version, save a full backup first, because uninstalling deletes your data: More → Settings → Your data → Full backup. Then uninstall Tamrin, install it from Google Play and import the backup.',
+        mb: 'MB', privacy: 'Privacy policy', legal: 'Google Play and the Google Play logo are trademarks of Google LLC.'
+      },
+      fr: {
+        title: 'Tamrin Gym\u00a0: appli de musculation, course et repas',
+        desc: 'Coach de musculation et de course dans une seule appli gratuite\u00a0: 145 exercices avec vidéo, 33 programmes, courses par GPS et journal alimentaire. Hors ligne, sans compte, sans publicité.',
+        tag: 'Votre coach de salle. Fonctionne hors ligne\u00a0; vos données restent sur votre téléphone.',
+        badge: 'Disponible sur Google Play', open: 'Ouvrir Tamrin', orWeb: 'Ou l’utiliser dans le navigateur',
+        install: 'Ajoutez-le à l’écran d’accueil depuis le menu du navigateur (iPhone\u00a0: Partager, puis Sur l’écran d’accueil).',
+        onAndroid: 'Sur un téléphone Android\u00a0:', whatTitle: 'Ce que fait l’appli',
+        what1: '145 exercices, chacun avec une courte vidéo et des étapes simples', what2: '33 programmes, ou créez le vôtre', what3: 'Un minuteur de repos qui démarre tout seul',
+        what4: 'Courses, marches et randonnées par GPS', what5: 'Journal alimentaire, menus et courbes de progrès',
+        noPlay: 'Pas de Google Play\u00a0?', download: 'Télécharger le fichier de l’appli (APK)',
+        step1: 'Ouvrez le fichier téléchargé.', step2: 'Si le téléphone le demande, autorisez l’installation depuis cette source.', step3: 'Touchez Installer, puis Ouvrir.',
+        haveTitle: 'Vous avez déjà l’appli de ce site\u00a0?',
+        have: 'Gardez-la\u00a0: elle reçoit toujours ses mises à jour d’ici. Pour passer à la version Google Play, faites d’abord une sauvegarde complète, car désinstaller efface vos données\u00a0: Plus → Réglages → Vos données → Sauvegarde complète. Désinstallez ensuite Tamrin, installez-le depuis Google Play et importez la sauvegarde.',
+        mb: 'Mo', privacy: 'Règles de confidentialité', legal: 'Google Play et le logo Google Play sont des marques de Google LLC.'
+      },
+      ar: {
+        title: 'Tamrin Gym تمرين: تطبيق تمارين الصالة والجري والتغذية',
+        desc: 'مدرب للصالة والجري في تطبيق مجاني واحد: 145 تمريناً مع مقاطع قصيرة، و33 برنامجاً، والجري عبر GPS، ويوميات الطعام. يعمل دون إنترنت، دون حساب ودون إعلانات.',
+        tag: 'مدربك في الصالة. يعمل دون إنترنت، وبياناتك تبقى على هاتفك.',
+        badge: 'احصل عليه من Google Play', open: 'افتح تمرين', orWeb: 'أو استخدمه في المتصفح',
+        install: 'أضفه إلى الشاشة الرئيسية من قائمة المتصفح (آيفون: مشاركة، ثم إضافة إلى الشاشة الرئيسية).',
+        onAndroid: 'على هاتف أندرويد:', whatTitle: 'ماذا يقدّم التطبيق؟',
+        what1: '145 تمريناً، لكل منها مقطع قصير وخطوات بسيطة', what2: '33 برنامجاً، أو أنشئ برنامجك', what3: 'مؤقت راحة يبدأ وحده',
+        what4: 'الجري والمشي والمشي الجبلي عبر GPS', what5: 'يوميات الطعام وخطط الوجبات ورسوم التقدم',
+        noPlay: 'لا يوجد Google Play على هاتفك؟', download: 'تنزيل ملف التطبيق (APK)',
+        step1: 'افتح الملف الذي تم تنزيله.', step2: 'إذا طلب الهاتف، اسمح بتثبيت التطبيقات من هذا المصدر.', step3: 'اضغط تثبيت، ثم فتح.',
+        haveTitle: 'لديك التطبيق من هذا الموقع؟',
+        have: 'احتفظ به: ما زالت تحديثاته تصل من هنا. للانتقال إلى نسخة Google Play، احفظ أولاً نسخة احتياطية كاملة لأن إلغاء التثبيت يحذف بياناتك: المزيد ← الإعدادات ← بياناتك ← نسخة احتياطية كاملة. ثم ألغِ تثبيت تمرين، وثبّته من Google Play، واستورد النسخة.',
+        mb: 'MB', privacy: 'سياسة الخصوصية', legal: 'Google Play وشعار Google Play علامتان تجاريتان لشركة \u2066Google\u00a0LLC\u2069.'
+      }
     };
+    var PAGE = 'https://nabilmita.github.io/tamrin/get/';
+    var $ = function (id) { return document.getElementById(id); };
     var q = new URLSearchParams(location.search).get('lang');
     var langs = (q ? [q] : []).concat(navigator.languages || [navigator.language || 'en']);
     var lang = 'en';
@@ -71,25 +168,35 @@
       if (T[l]) { lang = l; break; }
     }
     var S = T[lang];
-    document.getElementById('privacy').href = '../privacy/?lang=' + lang;
+    $('privacy').href = '../privacy/?lang=' + lang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    if (S.name) document.title = S.name;
+    document.title = S.title;
+    document.querySelector('meta[name="description"]').content = S.desc;
     document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (S[k]) el.textContent = S[k]; });
+    $('badge').alt = S.badge;
+    if (lang === 'fr') $('badge').src = 'google-play-fr.png';
+    // one address per language for search engines; a page that only follows the browser's language stays the plain address
+    var canon = document.createElement('link');
+    canon.rel = 'canonical';
+    canon.href = PAGE + (q === 'fr' || q === 'ar' ? '?lang=' + q : '');
+    document.head.appendChild(canon);
 
-    var android = /Android/i.test(navigator.userAgent);
-    document.getElementById(android ? 'android' : 'other').hidden = false;
+    if (/Android/i.test(navigator.userAgent)) {
+      $('choices').insertBefore($('play'), $('web'));
+      $('web').textContent = S.orWeb;
+      $('web').className = 'btn ghost';
+      $('install').hidden = $('onAndroid').hidden = true;
+    } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      $('apkBox').hidden = true;
+    }
     fetch('../android/latest.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j || !/^Tamrin-[\w.-]+\.apk$/.test(j.apk || '')) return;
-        var href = '../android/' + j.apk;
-        document.getElementById('apk').href = href;
-        var b = document.getElementById('apk2');
-        b.href = href;
-        b.hidden = false;
+        $('apk').href = '../android/' + j.apk;
         var mb = j.size > 0 ? ' · ' + Math.round(j.size / 1048576) + ' ' + S.mb : '';
-        document.getElementById('apkMeta').textContent = 'Tamrin ' + (j.versionName || '') + mb;
+        $('apkMeta').textContent = 'Tamrin ' + (j.versionName || '') + mb;
       })
       .catch(function () {});
 
@@ -97,12 +204,10 @@
     var C = window.tamrinCount;
     if (C) {
       C.page('/get');
-      ['apk', 'apk2'].forEach(function (id) {
-        document.getElementById(id).addEventListener('click', function () {
-          if (!/\.apk$/.test(this.getAttribute('href') || '')) return; // latest.json not read yet: only the /android/ page
-          C.event('apk-download');
-          C.once('apk-download-unique', 'tamrin.count.apk');
-        });
+      $('apk').addEventListener('click', function () {
+        if (!/\.apk$/.test(this.getAttribute('href') || '')) return; // latest.json not read yet: only the /android/ page
+        C.event('apk-download');
+        C.once('apk-download-unique', 'tamrin.count.apk');
       });
     }
   })();

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages Google should know (sent in Google Search Console by the owner). get/ has one address per language. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nabilmita.github.io/tamrin/get/</loc></url>
+  <url><loc>https://nabilmita.github.io/tamrin/get/?lang=fr</loc></url>
+  <url><loc>https://nabilmita.github.io/tamrin/get/?lang=ar</loc></url>
+  <url><loc>https://nabilmita.github.io/tamrin/</loc></url>
+  <url><loc>https://nabilmita.github.io/tamrin/privacy/</loc></url>
+</urlset>
